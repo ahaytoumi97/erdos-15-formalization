@@ -325,15 +325,18 @@ otherwise.
 
 \subsection{Provenance and status of verification}\label{sec:status}
 
-The proofs of Theorems B, C and C$'$ were derived with an AI system (Claude, by
-Anthropic), which also wrote the numerical checks. Independent AI reviews checked the
-arguments for Theorems B and C before this text was written. One further independent AI
-review read the final text of Sections \ref{sec:red}--\ref{sec:thmC} line by line. These
-reviews found no error that affects the theorems, and their corrections are
-incorporated here. The sieve lemma (Lemma~\ref{lem:S}) and the constants of
-Section~\ref{sec:thmC} that depend on it were revised after these reviews, also with the AI
-system. They replace a fundamental lemma that was quoted from the literature. The revision
-has not been reviewed independently. At the time of writing, Sections
+The author directed this work. AI systems (Claude, by Anthropic) produced the
+mathematics, the Lean code and the text. Claude Fable 5.2 derived the proofs of
+Theorems B, C and C$'$. It also wrote the Lean formalisation of Section~\ref{sec:lean},
+the numerical checks of Section~\ref{sec:numerics} and the text of this paper.
+Independent AI reviews checked the arguments for Theorems B and C before this text was
+written. One further independent AI review read the final text of Sections
+\ref{sec:red}--\ref{sec:thmC} line by line. These reviews found no error that affects the
+theorems, and their corrections are incorporated here. Claude Opus 5.5 then revised the
+text. It proved the sieve lemma (Lemma~\ref{lem:S}), which replaces a fundamental lemma
+that was quoted from the literature, and it updated the constants of
+Section~\ref{sec:thmC} that depend on it. This revision has not been reviewed
+independently. At the time of writing, Sections
 \ref{sec:model}--\ref{sec:thmC} have not been checked by a human expert. Two results from
 the literature, the bounds of Rosser and Schoenfeld and the pair bound of Montgomery and
 Croft, are used in a form that was not verified against the original source. See
@@ -592,8 +595,12 @@ $|e_N(r)| \le |e_N(r) - e_N(r+1)| = 2^{r+1} \binom{N}{r+1}$.
 \subsection{Formalisation in Lean 4}\label{sec:lean}
 
 The statements of this section that concern the primes are formalised in Lean~4 with
-Mathlib, in the file \lean{Solution.lean} that accompanies this paper (namespace
-\lean{Erdos15}, Lean \lean{v4.36.0}). The file contains no \lean{sorry}. Its proofs depend
+Mathlib, in the file \lean{Solution.lean} of the repository
+\url{https://github.com/ahaytoumi97/erdos-15-formalization} (namespace \lean{Erdos15},
+Lean \lean{v4.36.0}). Proposition~\ref{prop:criterion}~(a) and its last assertion, in the
+form of Table~\ref{tab:lean}, are registered in the Palomar registry as entry
+PALOMAR-2026-12-19-000186, for commit \lean{1496821d} of this repository \cite{Palomar}.
+The file contains no \lean{sorry}. Its proofs depend
 only on the three standard axioms \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}. They use Chebyshev's bound and Bertrand's postulate, and they do not
 use the prime number theorem. Table~\ref{tab:lean} gives the correspondence. Lean indexes
@@ -2026,7 +2033,8 @@ $|E(x)| \le (\tfrac{31}{32} + o(1))\, x$.
 
 \subsection{Numerical checks}\label{sec:numerics}
 
-The file \lean{test\_erdos15.py} that accompanies this paper contains thirteen groups of
+The file \lean{test\_erdos15.py}, in the directory \lean{paper} of the repository of
+Section~\ref{sec:lean}, contains thirteen groups of
 checks. With the default bound $10^8$ for the primes, all its assertions pass. We
 summarise the output of this run. At $x = 10^8$ we have $\log\log x = 2.9$.
 The rates of Theorems B and C cannot be observed at such heights. The computations test
@@ -2251,6 +2259,10 @@ arXiv:2210.09775.
 \bibitem{Montgomery}
 H. L. Montgomery, \emph{Primes in arithmetic progressions}, Michigan Math. J.
 \textbf{17} (1970), 33--39.
+
+\bibitem{Palomar}
+Palomar registry of formal proofs in Lean, entry PALOMAR-2026-12-19-000186, registered on
+19 December 2026, \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000186}.
 
 \bibitem{RS}
 J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some functions of prime
